@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ángelos · Datos para transferencia</title>
+<meta name="claude:search" content="Página de pago de Ángelos, postres sin azúcar, keto y sin gluten de León, Guanajuato. El cliente copia la CLABE interbancaria con un botón, ve el titular y el banco, y contacta por WhatsApp. Estilo rosa suave con alas de ángel.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#fdeef1;--card:#fff;--ink:#4a1d33;--pink:#d6457f;--soft:#f9d3df;--muted:#8a5a6e;--ok:#2e9e6b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1220;--card:#3a1b2d;--ink:#fbe6ee;--pink:#ff7fae;--soft:#52263c;--muted:#d9a9bd;--ok:#5fd09b}}
+:root[data-theme="dark"]{--bg:#2a1220;--card:#3a1b2d;--ink:#fbe6ee;--pink:#ff7fae;--soft:#52263c;--muted:#d9a9bd;--ok:#5fd09b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Montserrat',system-ui,sans-serif;text-align:center;padding:24px 18px 40px}
+.wrap{max-width:420px;margin:0 auto}
+.wings{font-size:42px;line-height:1}
+h1{font-family:'Great Vibes',cursive,serif;font-weight:400;font-size:64px;margin:0;color:var(--pink)}
+.tag{font-family:'Great Vibes',cursive,serif;font-size:26px;margin:0 0 18px}
+h2{font-size:14px;letter-spacing:.2em;text-transform:uppercase;margin:0 0 14px}
+.card{background:var(--card);border-radius:22px;padding:22px 18px;box-shadow:0 8px 24px rgba(214,69,127,.15);text-align:left}
+.lbl{font-size:12px;color:var(--muted);margin:0 0 2px}
+.val{font-weight:700;margin:0 0 14px}
+.clabe{font-size:23px;letter-spacing:.04em;font-weight:700;word-break:break-all;background:var(--soft);border-radius:14px;padding:14px;text-align:center;margin:0 0 14px}
+button,.wa{display:block;width:100%;border:0;border-radius:999px;padding:16px;font:700 17px 'Montserrat',system-ui,sans-serif;background:var(--pink);color:#fff;cursor:pointer;text-decoration:none;text-align:center;transition:transform .15s,background .2s}
+button:active{transform:scale(.97)}
+button.done{background:var(--ok)}
+.wa{background:transparent;color:var(--pink);border:2px solid var(--pink);margin-top:10px;font-size:15px}
+.thanks{font-family:'Great Vibes',cursive,serif;font-size:40px;color:var(--pink);margin:26px 0 6px;min-height:50px;transition:opacity .4s}
+.badges{font-size:13px;color:var(--muted);margin:0}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.h{position:absolute;bottom:-30px;font-size:24px;animation:up 2.2s ease-out forwards}
+@keyframes up{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+</style>
+</head>
+<body>
+<div id="fx"></div>
+<div class="wrap">
+  <div class="wings">🪽</div>
+  <h1>Ángelos</h1>
+  <p class="tag">Disfruta sin culpa</p>
+  <h2>Datos para transferencia</h2>
+  <div class="card">
+    <p class="lbl">Banco</p><p class="val">NU</p>
+    <p class="lbl">Titular</p><p class="val">María de los Ángeles Hernández Morales</p>
+    <p class="lbl">CLABE interbancaria</p>
+    <p class="clabe" id="clabe">638180010199551221</p>
+    <button id="btn" type="button">Copiar CLABE</button>
+    <a class="wa" href="https://wa.me/524771367558" target="_blank" rel="noopener">Enviar comprobante por WhatsApp</a>
+  </div>
+  <p class="thanks" id="thanks"></p>
+  <p class="badges">Ingredientes naturales · Sin gluten · Sin azúcar · Keto</p>
+  <p class="badges" style="margin-top:8px">@_Angeloss · León, Guanajuato</p>
+</div>
+<script>
+(function(){
+  var CLABE="638180010199551221",btn=document.getElementById("btn"),th=document.getElementById("thanks"),fx=document.getElementById("fx");
+  function hearts(){
+    for(var i=0;i<14;i++){
+      var s=document.createElement("span");s.className="h";s.textContent=["💗","💖","🧁","✨"][i%4];
+      s.style.left=Math.random()*92+"%";s.style.animationDelay=(Math.random()*.5)+"s";
+      fx.appendChild(s);setTimeout(function(e){e.remove()}.bind(null,s),3000);
+    }
+  }
+  function ok(){
+    btn.textContent="¡CLABE copiada! ✓";btn.className="done";th.textContent="¡Gracias por tu compra!";hearts();
+    setTimeout(function(){btn.textContent="Copiar CLABE";btn.className=""},3500);
+  }
+  function fallback(){
+    var t=document.createElement("textarea");t.value=CLABE;t.style.position="fixed";t.style.opacity="0";
+    document.body.appendChild(t);t.select();
+    try{document.execCommand("copy");ok()}catch(e){th.textContent="Mantén presionado el número para copiarlo"}
+    t.remove();
+  }
+  btn.addEventListener("click",function(){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(CLABE).then(ok,fallback);
+    }else{fallback()}
+  });
+})();
+</script>
+</body>
+</html>
